@@ -6,7 +6,7 @@ class UserModel {
 
     public function __construct() {
         try {
-            $this->conn = new PDO("mysql:host=localhost;dbname=mp0487_spark;charset=utf8mb4", "root", "");
+            $this->conn = new PDO("mysql:host=localhost;dbname=spark;charset=utf8mb4", "root", "");
             //code...
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
             $this->conn->exec("SET NAMES utf8mb4");

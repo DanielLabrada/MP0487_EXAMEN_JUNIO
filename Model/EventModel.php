@@ -6,7 +6,7 @@ class EventModel {
 
     public function __construct() {
         try {
-            $this->conn = new PDO("mysql:host=localhost;dbname=mp0487_spark", "root", "");
+            $this->conn = new PDO("mysql:host=localhost;dbname=spark", "root", "");
             //code...
             $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         } catch (PDOException $e) {
@@ -63,11 +63,11 @@ public function getEvents($Id_Evento = null) {
             return "campos_vacios";
         } else {
             try {
-                $sql = "UPDATE Evento SET Nombre_evento = ?, Descripcion = ?, Fecha_evento = ? WHERE Id_Evento = ?";
+                $sql = "UPDATE Evento SET Nombre_evento = ?, Descripcion = ?, Fecha_evento = ?, Ubicacion = ? WHERE Id_Evento = ?";
                 $stmt = $this->conn->prepare($sql);
-                $stmt->execute([$nombre, $descripcion, $fecha_evento, $Id_Evento]);
+                $stmt->execute([$nombre, $descripcion, $fecha_evento, $ubicacion, $Id_Evento]);
                 $rowCount = $stmt->rowCount();
-                if ($rowCount === 0) {
+                if ($rowCount === -1) {
                     return "evento_no_encontrado";
                 }
                 return "ok";
